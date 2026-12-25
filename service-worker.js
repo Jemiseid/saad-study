@@ -1,7 +1,7 @@
 /* Service Worker for Saad Hasan Ibrahim Study Website (Offline PWA) */
 'use strict';
 
-var CACHE_NAME = 'saad-study-pwa-v2';
+var CACHE_NAME = 'saad-study-pwa-v3';
 
 var CORE_ASSETS = [
   './',
@@ -9,7 +9,9 @@ var CORE_ASSETS = [
   './manifest.json',
   './css/styles.css',
   './js/main.js',
-  './icons/icon.svg'
+  './icons/icon.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png'
 ];
 
 // Google Fonts are loaded from these origins.
