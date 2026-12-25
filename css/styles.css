@@ -217,7 +217,13 @@ html[data-theme="dark"] .pill { color: var(--gold); }
   margin-bottom: 16px;
 }
 .grad-text {
-  background: linear-gradient(120deg, var(--accent) 0%, var(--blue) 55%, var(--gold) 110%);
+  background: linear-gradient(120deg, #0a5d52 0%, #143f75 52%, #b45309 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-theme="dark"] .grad-text {
+  background: linear-gradient(120deg, #5fe0c8 0%, #8cc0ff 52%, #f5c451 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -335,23 +341,23 @@ html[data-theme="dark"] .pill { color: var(--gold); }
 }
 
 /* Marquee */
-.marquee-wrap { position: relative; padding-bottom: 26px; }
+.marquee-wrap { position: relative; padding-bottom: 26px; overflow: hidden; margin-bottom: 0; }
+.marquee-wrap::before, .marquee-wrap::after { content: none; }
 .marquee {
-  display: flex;
+  display: inline-flex;
   gap: 18px;
   white-space: nowrap;
-  overflow: hidden;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
   padding: 12px 0;
   color: var(--ink-soft);
   font-weight: 600;
   font-size: 0.92rem;
+  animation: marquee 32s linear infinite;
+  will-change: transform;
 }
-.marquee span { animation: marquee 26s linear infinite; display: inline-block; padding: 0 2px; }
+.marquee span { display: inline-block; padding: 0 2px; }
 @keyframes marquee {
   0% { transform: translateX(0); }
-  100% { transform: translateX(-120%); }
+  100% { transform: translateX(-50%); }
 }
 
 /* Sections */
@@ -585,9 +591,11 @@ html[data-theme="dark"] .day-badge.accent { color: var(--gold); }
 
 /* Reveal animation */
 .reveal {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.reveal-pending {
   opacity: 0;
   transform: translateY(18px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
@@ -595,6 +603,7 @@ html[data-theme="dark"] .day-badge.accent { color: var(--gold); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
+  .marquee { animation: none; }
 }
 
 /* Responsive */
