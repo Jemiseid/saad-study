@@ -1,8 +1,6 @@
 {
-  "id": "/",
   "name": "ሰዓድ ሐሰን ኢብራሂም — የጥናት ዌብሳይት",
   "short_name": "ሰዓድ ጥናት",
-  "orientation": "any",
   "description": "የሰዓድ ሐሰን ኢብራሂም የጥናት ዌብሳይት — የ3ኛ ክፍል ተማሪ የጥናት ማዕከል።",
   "lang": "am",
   "start_url": "./index.html",

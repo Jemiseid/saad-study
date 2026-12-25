@@ -69,7 +69,7 @@
     onScroll();
   }
 
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var navLinks = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
   var sections = navLinks
     .map(function (a) { return document.querySelector(a.getAttribute('href')); })
     .filter(Boolean);
@@ -86,7 +86,7 @@
     sections.forEach(function (s) { spy.observe(s); });
   }
 
-  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  var reveals = Array.from(document.querySelectorAll('.reveal'));
   if ('IntersectionObserver' in window && reveals.length) {
     reveals.forEach(function (el) {
       // Hide only cards that are below the screen. Cards already in view stay visible.
