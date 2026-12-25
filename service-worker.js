@@ -1,7 +1,7 @@
 /* Service Worker for Saad Hasan Ibrahim Study Website (Offline PWA) */
 'use strict';
 
-var CACHE_NAME = 'saad-study-pwa-v5';
+var CACHE_NAME = 'saad-study-pwa-v6';
 
 var CORE_ASSETS = [
   './',
@@ -24,8 +24,21 @@ function isFontRequest(url) {
 }
 
 function cacheable(response) {
-  // Cross-origin font responses are 'cors'; opaque (no-cors) responses have status 0.
   return !!response && (response.ok || response.type === 'opaque');
+}
+
+function fetchWithTimeout(input, init, ms) {
+  return new Promise(function (resolve, reject) {
+    var done = false;
+    var timer = setTimeout(function () {
+      if (!done) { done = true; reject(new Error('timeout')); }
+    }, ms);
+    fetch(input, init).then(function (response) {
+      if (!done) { done = true; clearTimeout(timer); resolve(response); }
+    }, function (err) {
+      if (!done) { done = true; clearTimeout(timer); reject(err); }
+    });
+  });
 }
 
 function offlineFallback(request) {
@@ -42,15 +55,15 @@ self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME).then(function (cache) {
       return Promise.all(CORE_ASSETS.map(function (url) {
-        return fetch(url, { cache: 'reload' }).then(function (response) {
+        return fetchWithTimeout(url, { cache: 'reload' }, 8000).then(function (response) {
           if (response && response.ok) return cache.put(url, response);
         }).catch(function () {});
       }));
     }).then(function () {
-      // Pre-cache the Google Fonts stylesheet so its CSS (and font URLs) are available offline.
+      // Try to pre-cache the Google Fonts stylesheet, but never let it block install.
       return caches.open(CACHE_NAME).then(function (cache) {
         var fontCssUrl = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap';
-        return fetch(fontCssUrl, { mode: 'cors' }).then(function (response) {
+        return fetchWithTimeout(fontCssUrl, { mode: 'cors' }, 4000).then(function (response) {
           if (response && response.ok) return cache.put(fontCssUrl, response);
         }).catch(function () {});
       });
@@ -85,7 +98,7 @@ function isFreshFirst(request) {
 }
 
 function handleFreshFirst(request) {
-  return fetch(request, { cache: 'no-cache' }).then(function (response) {
+  return fetchWithTimeout(request, { cache: 'no-cache' }, 5000).then(function (response) {
     if (cacheable(response) && response.type === 'basic') {
       var clone = response.clone();
       caches.open(CACHE_NAME).then(function (cache) { cache.put(request, clone); });
@@ -119,7 +132,6 @@ self.addEventListener('fetch', function (event) {
   var reqUrl = event.request.url || '';
   if (reqUrl.indexOf('http://') !== 0 && reqUrl.indexOf('https://') !== 0) return;
 
-  // Cache Google Fonts (stylesheet + font files) with cache-first so they work offline.
   if (isFontRequest(reqUrl)) {
     event.respondWith(handleCacheFirst(event.request));
     return;
