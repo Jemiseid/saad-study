@@ -1,7 +1,7 @@
 /* Service Worker for Saad Hasan Ibrahim Study Website (Offline PWA) */
 'use strict';
 
-var CACHE_NAME = 'saad-study-pwa-v4';
+var CACHE_NAME = 'saad-study-pwa-v5';
 
 var CORE_ASSETS = [
   './',
@@ -26,6 +26,16 @@ function isFontRequest(url) {
 function cacheable(response) {
   // Cross-origin font responses are 'cors'; opaque (no-cors) responses have status 0.
   return !!response && (response.ok || response.type === 'opaque');
+}
+
+function offlineFallback(request) {
+  if (request.mode === 'navigate') {
+    return caches.match('./index.html').then(function (cached) {
+      if (cached) return cached;
+      return caches.match('./');
+    });
+  }
+  return new Response('', { status: 503, statusText: 'Offline' });
 }
 
 self.addEventListener('install', function (event) {
@@ -84,8 +94,7 @@ function handleFreshFirst(request) {
   }).catch(function () {
     return caches.match(request).then(function (cached) {
       if (cached) return cached;
-      if (request.mode === 'navigate') return caches.match('./index.html');
-      return new Response('', { status: 503, statusText: 'Offline' });
+      return offlineFallback(request);
     });
   });
 }
@@ -100,8 +109,7 @@ function handleCacheFirst(request) {
       }
       return response;
     }).catch(function () {
-      if (request.mode === 'navigate') return caches.match('./index.html');
-      return new Response('', { status: 503, statusText: 'Offline' });
+      return offlineFallback(request);
     });
   });
 }
@@ -121,5 +129,11 @@ self.addEventListener('fetch', function (event) {
     event.respondWith(handleFreshFirst(event.request));
   } else {
     event.respondWith(handleCacheFirst(event.request));
+  }
+});
+
+self.addEventListener('message', function (event) {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
   }
 });
