@@ -88,11 +88,16 @@
 
   var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   if ('IntersectionObserver' in window && reveals.length) {
+    reveals.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top > window.innerHeight - 40) el.classList.add('reveal-pending');
+    });
     var ro = new IntersectionObserver(function (entries, obs) {
       entries.forEach(function (entry, idx) {
         if (!entry.isIntersecting) return;
         var el = entry.target;
         el.style.transitionDelay = Math.min(idx * 60, 240) + 'ms';
+        el.classList.remove('reveal-pending');
         el.classList.add('visible');
         obs.unobserve(el);
       });
