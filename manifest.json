@@ -1,4 +1,5 @@
 {
+  "id": "/",
   "name": "ሰዓድ ሐሰን ኢብራሂም — የጥናት ዌብሳይት",
   "short_name": "ሰዓድ ጥናት",
   "description": "የሰዓድ ሐሰን ኢብራሂም የጥናት ዌብሳይት — የ3ኛ ክፍል ተማሪ የጥናት ማዕከል።",
@@ -6,8 +7,10 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#f7f5ef",
   "theme_color": "#0f6b5e",
+  "categories": ["education"],
   "icons": [
     {
       "src": "icons/icon.svg",
