@@ -1,1 +1,295 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="am" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f6b5e">
+  <meta name="description" content="የሰዓድ ሐሰን ኢብራሂም የጥናት ዌብሳይት — የ3ኛ ክፍል ተማሪ የጥናት ማዕከል።">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ሰዓድ ጥናት">
+  <title>ሰዓድ ሐሰን ኢብራሂም — የጥናት ዌብሳይት</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">ወደ ዋናው ይሂዱ</a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="የሰዓድ ጥናት ዌብሳይት መነሻ">
+        <span class="brand-mark">ሰ</span>
+        <span class="brand-text">
+          <strong>ሰዓድ ሐሰን ኢብራሂም</strong>
+          <small>የጥናት ዌብሳይት</small>
+        </span>
+      </a>
+
+      <nav class="nav" id="main-nav" aria-label="ዋና ምናሌ">
+        <a href="#home">መነሻ</a>
+        <a href="#about">ስለ እኔ</a>
+        <a href="#goals">ግቦቼ</a>
+        <a href="#schedule">የጥናት ሰዓት</a>
+        <a href="#tips">ምክሮች</a>
+        <a href="#links">ማገናኛዎች</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="የቀን / የሌሊት ገጽታ ቀይር" title="የቀን / የሌሊት ገጽታ">🌙</button>
+        <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-label="ምናሌ ክፈት" aria-expanded="false" aria-controls="main-nav">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="hero-decor" aria-hidden="true">
+        <span class="blob blob-a"></span>
+        <span class="blob blob-b"></span>
+        <span class="blob blob-c"></span>
+        <span class="grid-dots"></span>
+      </div>
+
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <span class="pill">🎓 የ3ኛ ክፍል ተማሪ</span>
+          <h1>ሰላም! እኔ <span class="grad-text">ሰዓድ ሐሰን ኢብራሂም</span> ነኝ።</h1>
+          <p class="hero-lead">
+            ይህ የእኔ የጥናት ዌብሳይት ነው። ዕለት በዕለት በደንብ ለመማር፣
+            ለፈተና ለመዘጋጀትና ግቦቼን ለማሳካት የምጠቀምበት የግል መድረክ።
+            አብረን እንማር!
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#schedule">📅 የጥናት ሰዓቴን እይ</a>
+            <a class="btn btn-ghost" href="#links">🔗 የጥናት ማገናኛዎች</a>
+          </div>
+
+          <div class="hero-stats" aria-label="አጭር መረጃ">
+            <div class="stat">
+              <strong>3ኛ</strong>
+              <span>ክፍል</span>
+            </div>
+            <div class="stat">
+              <strong>10</strong>
+              <span>ትምህርቶች</span>
+            </div>
+            <div class="stat">
+              <strong>61</strong>
+              <span>ምዕራፎች</span>
+            </div>
+            <div class="stat">
+              <strong>100%</strong>
+              <span>ትጋት</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-hidden="true">
+          <div class="avatar-ring">
+            <div class="avatar">ሰ</div>
+          </div>
+          <h2 class="hero-card-name">ሰዓድ ሐሰን ኢብራሂም</h2>
+          <p class="hero-card-role">የ3ኛ ክፍል ተማሪ • ወደፊት ታላቅ ህልም ያለው</p>
+          <div class="hero-card-badges">
+            <span>📚 ተግባብቴ አነባለሁ</span>
+            <span>✍️ ደጋግሜ እሰራለሁ</span>
+            <span>🌟 ሁልጊዜ እሻሻላለሁ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap marquee-wrap" aria-hidden="true">
+        <div class="marquee">
+          <span>📖 ማንበብ</span><span>•</span>
+          <span>🧮 ሂሳብ መለማመድ</span><span>•</span>
+          <span>🌍 እንግሊዝኛ መናገር</span><span>•</span>
+          <span>🔬 ሳይንስ ማወቅ</span><span>•</span>
+          <span>💻 ኮምፒውተር መማር</span><span>•</span>
+          <span>🤝 ከጓደኞች ጋር መረዳዳት</span><span>•</span>
+          <span>📖 ማንበብ</span><span>•</span>
+          <span>🧮 ሂሳብ መለማመድ</span><span>•</span>
+          <span>🌍 እንግሊዝኛ መናገር</span><span>•</span>
+          <span>🔬 ሳይንስ ማወቅ</span><span>•</span>
+          <span>💻 ኮምፒውተር መማር</span><span>•</span>
+          <span>🤝 ከጓደኞች ጋር መረዳዳት</span><span>•</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">ስለ እኔ</span>
+          <h2>እኔ ማን ነኝ?</h2>
+          <p>ትንሽ ስለ ራሴ እና ስለ ጥናት ፍቅሬ።</p>
+        </div>
+        <div class="about-grid">
+          <article class="card about-card reveal">
+            <div class="card-icon">👦</div>
+            <h3>ተማሪ</h3>
+            <p>ስሜ ሰዓድ ሐሰን ኢብራሂም ነው። በ3ኛ ክፍል እማራለሁ። ትምህርት በጣም እወዳለሁ።</p>
+          </article>
+          <article class="card about-card reveal">
+            <div class="card-icon">📚</div>
+            <h3>አንባቢ</h3>
+            <p>ታሪክና ሳይንስ መጽሐፍ ማንበብ ደስ ይለኛል። አዲስ ቃል ስማር አስደስቶኛል።</p>
+          </article>
+          <article class="card about-card reveal">
+            <div class="card-icon">🎯</div>
+            <h3>ህልም ያለው</h3>
+            <p>ወደፊት ጥሩ ነገር ማድረግ እፈልጋለሁ። ለዚህም በየቀኑ ጥናቴን አጠናክራለሁ።</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="goals">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">የዚህ ዓመት ግቦቼ</span>
+          <h2>የጥናት ግቦቼ 🎯</h2>
+          <p>ግብ ስናስቀምጥ መንገዱ ቀላል ይሆናል።</p>
+        </div>
+        <div class="goals-grid">
+          <article class="goal-card reveal">
+            <div class="goal-num">01</div>
+            <h3>ሁሉንም ምዕራፎች መጨረስ</h3>
+            <p>10 ትምህርቶችን 61 ምዕራፎች በደንብ አንብቤ መጨረስ።</p>
+            <span class="goal-progress">72% ተጠንቷል</span>
+          </article>
+          <article class="goal-card reveal">
+            <div class="goal-num">02</div>
+            <h3>ሂሳብ መቻል</h3>
+            <p>የመደመር፣ የመቀነስ፣ የማባዛትና የማካፈል ጥያቄዎችን በፍጥነት መስራት።</p>
+            <span class="goal-progress">65% ተለማምዷል</span>
+          </article>
+          <article class="goal-card reveal">
+            <div class="goal-num">03</div>
+            <h3>እንግሊዝኛ መናገር</h3>
+            <p>ቀላል የእንግሊዝኛ ዓረፍተ ነገሮችን በየቀኑ መለማመድ።</p>
+            <span class="goal-progress">58% ተለማምዷል</span>
+          </article>
+          <article class="goal-card reveal">
+            <div class="goal-num">04</div>
+            <h3>በፈተናዎች መልካም ውጤት</h3>
+            <p>የምዕራፍ ፈተናዎችን በደንብ ሰርቼ ከ90% በላይ ማመጣት።</p>
+            <span class="goal-progress">80% ተመኝቷል</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="schedule">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">የቀን መርሃ ግብሩ</span>
+          <h2>የጥናት ሰዓቴ 📅</h2>
+          <p>የተደራጀ ሰዓት ጥሩ ውጤት ያመጣል።</p>
+        </div>
+        <div class="schedule-grid">
+          <article class="card schedule-card reveal">
+            <h3>እሁድ – አርብ</h3>
+            <ul class="schedule-list">
+              <li><span class="time">16:00 – 16:30</span><span>እረፍትና ቀላል ማረጋገጥ</span></li>
+              <li><span class="time">16:30 – 17:30</span><span>የቀኑን ትምህርት ደጋግሜ ማንበብ</span></li>
+              <li><span class="time">17:30 – 18:00</span><span>የቤት ሥራ መሥራት</span></li>
+              <li><span class="time">18:00 – 18:30</span><span>ሂሳብ መለማመድ</span></li>
+            </ul>
+          </article>
+          <article class="card schedule-card reveal">
+            <h3>ቅዳሜ</h3>
+            <ul class="schedule-list">
+              <li><span class="time">09:00 – 10:00</span><span>አዲስ መጽሐፍ ማንበብ</span></li>
+              <li><span class="time">10:00 – 11:00</span><span>የሳምንቱን ትምህርት ማጠናቀር</span></li>
+              <li><span class="time">11:00 – 11:30</span><span>እንግሊዝኛ ቃላት መለማመድ</span></li>
+              <li><span class="time">15:00 – 16:00</span><span>የፈተና ልምምድ</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="tips">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">የጥናት ጥበብ</span>
+          <h2>ምክሮች 💡</h2>
+          <p>እነዚህን ለማስታወስ እሞክራለሁ።</p>
+        </div>
+        <div class="tips-grid">
+          <article class="tip-card reveal">
+            <span class="tip-ico">⏰</span>
+            <h3>በሰዓቱ መጨረስ</h3>
+            <p>እያንዳንዱን ትምህርት በየቀኑ ማጠናከር ከፈተና በፊት ቀላል ያደርገዋል።</p>
+          </article>
+          <article class="tip-card reveal">
+            <span class="tip-ico">🔁</span>
+            <h3>ደጋግሞ ማንበብ</h3>
+            <p>አንድ ጊዜ ማንበብ ብቻ አይበቃም። ሁለት ወይም ሦስት ጊዜ ተመልሼ አነባለሁ።</p>
+          </article>
+          <article class="tip-card reveal">
+            <span class="tip-ico">✍️</span>
+            <h3>በእጅ መጻፍና መለማመድ</h3>
+            <p>የተማርኩትን በራሴ ቃል ሳብራራ ጠንካራ ይሆናል።</p>
+          </article>
+          <article class="tip-card reveal">
+            <span class="tip-ico">❓</span>
+            <h3>ጥያቄ መጠየቅ</h3>
+            <p>ያልገባኝን ሳምንቱ አምናት አስተማሪዬን እጠይቃለሁ።</p>
+          </article>
+          <article class="tip-card reveal">
+            <span class="tip-ico">🧠</span>
+            <h3>እረፍት መውሰድ</h3>
+            <p>የአጭር እረፍት ጊዜ አእምሮ እንዲያርፍ ያደርጋል።</p>
+          </article>
+          <article class="tip-card reveal">
+            <span class="tip-ico">💪</span>
+            <h3>ትጋት</h3>
+            <p>በየቀኑ ትንሽ ትንሽ መማር ብዙ ውጤት ያመጣል።</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="links">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">ፈጣን ማገናኛዎች</span>
+          <h2>የጥናት ማገናኛዎች 🔗</h2>
+          <p>የምጠቀምባቸው የጥናት ገጾች።</p>
+        </div>
+        <div class="links-grid">
+          <a class="link-card reveal" href="https://jemiseid.github.io/grade1-study/" target="_blank" rel="noopener noreferrer">
+            <span class="link-ico">📚</span>
+            <div>
+              <h3>የ3ኛ ክፍል ጥናትና ፈተና</h3>
+            <p>ሙሉ የ3ኛ ክፍል መጽሐፍት፣ ኖቶችና ፈተናዎች።</p>
+            </div>
+            <span class="link-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small">ሰ</span>
+        <div>
+          <strong>ሰዓድ ሐሰን ኢብራሂም</strong>
+          <p>የጥናት ዌብሳይት — በትጋት ወደ ስኬት።</p>
+        </div>
+      </div>
+      <p class="footer-copy">© <span id="year"></span> ሰዓድ ሐሰን ኢብራሂም። ያለ ኢንተርኔትም የሚሠራ።</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
