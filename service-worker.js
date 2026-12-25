@@ -1,7 +1,7 @@
 /* Service Worker for Saad Hasan Ibrahim Study Website (Offline PWA) */
 'use strict';
 
-var CACHE_NAME = 'saad-study-pwa-v1';
+var CACHE_NAME = 'saad-study-pwa-v2';
 
 var CORE_ASSETS = [
   './',
@@ -12,6 +12,20 @@ var CORE_ASSETS = [
   './icons/icon.svg'
 ];
 
+// Google Fonts are loaded from these origins.
+var FONT_ORIGINS = ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'];
+
+function isFontRequest(url) {
+  return FONT_ORIGINS.some(function (origin) {
+    return url.indexOf(origin) === 0;
+  });
+}
+
+function cacheable(response) {
+  // Cross-origin font responses are 'cors'; opaque (no-cors) responses have status 0.
+  return !!response && (response.ok || response.type === 'opaque');
+}
+
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME).then(function (cache) {
@@ -20,6 +34,14 @@ self.addEventListener('install', function (event) {
           if (response && response.ok) return cache.put(url, response);
         }).catch(function () {});
       }));
+    }).then(function () {
+      // Pre-cache the Google Fonts stylesheet so its CSS (and font URLs) are available offline.
+      return caches.open(CACHE_NAME).then(function (cache) {
+        var fontCssUrl = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap';
+        return fetch(fontCssUrl, { mode: 'cors' }).then(function (response) {
+          if (response && response.ok) return cache.put(fontCssUrl, response);
+        }).catch(function () {});
+      });
     }).then(function () {
       return self.skipWaiting();
     })
@@ -52,7 +74,7 @@ function isFreshFirst(request) {
 
 function handleFreshFirst(request) {
   return fetch(request, { cache: 'no-cache' }).then(function (response) {
-    if (response && response.status === 200 && response.type === 'basic') {
+    if (cacheable(response) && response.type === 'basic') {
       var clone = response.clone();
       caches.open(CACHE_NAME).then(function (cache) { cache.put(request, clone); });
     }
@@ -70,7 +92,7 @@ function handleCacheFirst(request) {
   return caches.match(request).then(function (cached) {
     if (cached) return cached;
     return fetch(request).then(function (response) {
-      if (response && response.status === 200 && response.type === 'basic') {
+      if (cacheable(response)) {
         var clone = response.clone();
         caches.open(CACHE_NAME).then(function (cache) { cache.put(request, clone); });
       }
@@ -86,6 +108,12 @@ self.addEventListener('fetch', function (event) {
   if (event.request.method !== 'GET') return;
   var reqUrl = event.request.url || '';
   if (reqUrl.indexOf('http://') !== 0 && reqUrl.indexOf('https://') !== 0) return;
+
+  // Cache Google Fonts (stylesheet + font files) with cache-first so they work offline.
+  if (isFontRequest(reqUrl)) {
+    event.respondWith(handleCacheFirst(event.request));
+    return;
+  }
 
   if (isFreshFirst(event.request)) {
     event.respondWith(handleFreshFirst(event.request));
