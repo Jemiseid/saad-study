@@ -43,9 +43,8 @@ self.addEventListener('activate', function (event) {
 function isFreshFirst(request) {
   try {
     if (request.mode === 'navigate') return true;
-    var url = new URL(request.url);
-    var path = url.pathname;
-    return /\/index\.html$/.test(path) || /\/manifest\.json$/.test(path);
+    var path = new URL(request.url).pathname;
+    return path.endsWith('index.html') || path.endsWith('manifest.json');
   } catch (e) {
     return false;
   }

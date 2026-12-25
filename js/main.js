@@ -89,8 +89,8 @@
   var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   if ('IntersectionObserver' in window && reveals.length) {
     reveals.forEach(function (el) {
-      var rect = el.getBoundingClientRect();
-      if (rect.top > window.innerHeight - 40) el.classList.add('reveal-pending');
+      // Hide only cards that are below the screen. Cards already in view stay visible.
+      if (el.getBoundingClientRect().top > window.innerHeight - 40) el.classList.add('reveal-pending');
     });
     var ro = new IntersectionObserver(function (entries, obs) {
       entries.forEach(function (entry, idx) {
