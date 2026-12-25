@@ -1,7 +1,7 @@
 /* Service Worker for Saad Hasan Ibrahim Study Website (Offline PWA) */
 'use strict';
 
-var CACHE_NAME = 'saad-study-pwa-v3';
+var CACHE_NAME = 'saad-study-pwa-v4';
 
 var CORE_ASSETS = [
   './',
